@@ -10,7 +10,9 @@ function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="system"
+      // defaultTheme="system"
+      // enableSystem
+      defaultTheme="light"
       enableSystem
       disableTransitionOnChange
       {...props}
