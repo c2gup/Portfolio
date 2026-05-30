@@ -45,7 +45,7 @@ function Navbar() {
   }}
   transition={{
     duration: 0.3,
-    ease: "easeInOut",
+    ease: "linear",
   }}
 
   className="fixed  inset-x-0 top-0 z-50 mx-auto flex max-w-4xl items-center justify-between rounded-full  py-2 dark:bg-neutral-900"
@@ -53,8 +53,8 @@ function Navbar() {
             <Image
               src="/anupam.jpeg"
               alt="Logo"
-              width={60}
-              height={60}
+              width={50}
+              height={50}
               className=' rounded-full'
             />
 
