@@ -1,4 +1,7 @@
+"use client"
+
 import Image from "next/image"
+import { motion, useMotionValueEvent, useScroll } from "motion/react"
 function Projects() {
   const ProjectItem = [
     {
@@ -37,30 +40,34 @@ function Projects() {
 
   return (
     <>
-      <div className="py-10">
-        <h2 className="text-2xl font-bold tracking-tight text-primary md:text-4xl">
-          My Projects
+      <div className="mt-10 mb-5">
+        <h2 className="text-2xl font-medium tracking-tight text-primary md:text-2xl">
+          Projects
         </h2>
-        <p className="pt-4 text-sm text-secondary md:text-base">
-          Here are some of the projects I've worked on. Each project showcases
-          my skills and passion for software development. Feel free to explore
-          and reach out if you have any questions or want to collaborate!
-        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-2">
         {ProjectItem.map((project, index) => (
-          <div
+          <motion.div
             key={index}
-            className="rounded-lg border border-gray-200 bg-white p-6 shadow-md transition-transform duration-200 hover:scale-105"
+            initial={{ opacity: 0, filter: "blur(10px)", y: 10 }}
+            whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            transition={{
+              duration: 0.5,
+              delay: index * 0.1,
+              ease: "easeInOut",
+            }}
+            className="rounded-lg border border-gray-200 bg-white p-6 shadow-md transition-transform duration-200"
           >
-            <Image
-              src={project.PicUrl}
-              alt={project.title}
-              className="mb-4 h-32 w-full rounded-md object-cover"
-              width={150}
-              height={150}
-            />
+            <div className="group">
+              <Image
+                src={project.PicUrl}
+                alt={project.title}
+                className="mb-4 h-32 w-full rounded-md object-cover transition duration-100 group-hover:blur-[3px]"
+                width={150}
+                height={150}
+              />
+            </div>
             <h3 className="text-lg font-semibold text-primary">
               {project.title}
             </h3>
@@ -93,7 +100,7 @@ function Projects() {
                 GitHub
               </a>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </>

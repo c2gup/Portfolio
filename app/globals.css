@@ -10,6 +10,9 @@
   --color-primary: var(--color-neutral-800);
   --color-secondary: var(--color-neutral-600);
 
+  /* custom semantic colors */
+  --color-accent: #06b6d4; /* cyan-500 */
+
   --shadow-accents:
    0px 2px 3px -1px rgba(0, 0, 0, 0.1), 
   0px  1px 0px 0px rgba(25, 28, 33, 0.02),
@@ -20,6 +23,26 @@
   --color-border: #e5e7eb;
   --color-primary-content: #ffffff;
   --color-secondary-content: #f5f5f5;
+}
+
+/* Utility helpers used in components */
+@layer utilities {
+  .text-secondary {
+    color: var(--color-secondary) !important;
+  }
+
+  .text-primary {
+    color: var(--color-primary) !important;
+  }
+
+  .bg-accent\/10 {
+    background-color: rgba(6,182,212,0.1) !important;
+  }
+
+  /* Tooltip scale handled inline with group-hover in markup; ensure transition is smooth */
+  .group:hover .group-hover\:text-primary {
+    color: var(--color-primary) !important;
+  }
 }
 
 /* Dark mode overrides */

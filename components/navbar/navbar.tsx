@@ -5,6 +5,8 @@ import { Container } from "../container"
 
 import { motion, useMotionValueEvent, useScroll } from "motion/react"
 import Link from "next/link"
+import { Sun } from "lucide-react"
+import { Moon } from "lucide-react"
 
 function Navbar() {
   const [hoveredItem, setHoveredItem] = useState<number | null>(null)
@@ -18,6 +20,8 @@ function Navbar() {
       setScrolled(false)
     }
   })
+
+  let isDark = false
 
   const navItems = [
     {
@@ -37,6 +41,7 @@ function Navbar() {
       href: "/contact",
     },
   ]
+
   return (
     <Container>
       <motion.div
@@ -49,7 +54,7 @@ function Navbar() {
           duration: 0.3,
           ease: "linear",
         }}
-        className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-2xl items-center justify-between rounded-full bg-white py-2 dark:bg-neutral-900"
+        className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-2xl items-center justify-between rounded-full bg-white px-2 py-2 dark:bg-neutral-900"
       >
         <ul className="flex space-x-4">
           {navItems.map((item, idx) => (
@@ -70,7 +75,6 @@ function Navbar() {
             </Link>
           ))}
         </ul>
-        <div>dark mode toggle</div>
       </motion.div>
     </Container>
   )

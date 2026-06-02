@@ -36,13 +36,13 @@ function Experience() {
     <section aria-labelledby="experience-heading">
       <h2
         id="experience-heading"
-        className="text-2xl font-bold tracking-tight text-primary md:text-4xl"
+        className="mt-10 text-2xl font-medium tracking-tight text-primary md:text-2xl"
       >
-        My Experience
+        Experience
       </h2>
-      <p className="pt-4 text-sm text-secondary md:text-base">
+      {/* <p className="pt-4 text-sm text-secondary md:text-base">
         Here are some of the experiences I've gained throughout my career.
-      </p>
+      </p> */}
 
       <div className="mt-6 space-y-3">
         {experiences.map((exp, index) => (
