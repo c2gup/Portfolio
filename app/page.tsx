@@ -1,5 +1,6 @@
 import { Container } from "@/components/container"
 import Experience from "@/components/exprience"
+import Footer from "@/components/footer"
 import Me from "@/components/me"
 import Projects from "@/components/projects"
 
@@ -23,6 +24,7 @@ export default function Page() {
         <Me />
         <Experience />
         <Projects />
+        {/* <Footer /> */}
       </Container>
     </div>
   )

@@ -3,11 +3,12 @@ import React from "react"
 function Experience() {
   const experiences = [
     {
-      title: "Software Engineer",
-      company: "Tech Company",
-      duration: "Jan 2020 - Present",
+      title: "Junior Developer",
+      company: "Cunard AI",
+      duration: "Feb 2025 - Mar 2026",
       description: "Developing and maintaining web applications.",
-      CompanyUrl: "/anupam.jpeg",
+      location: "London, England (Remote)",
+      // CompanyUrl: "/anupam.jpeg",
       workContribution: {
         keyFeatures: [
           "Implemented responsive design",
@@ -18,10 +19,11 @@ function Experience() {
     },
     {
       title: "Frontend Developer",
-      company: "Another Tech Company",
+      company: "Healthmudraa",
       duration: "Jan 2019 - Dec 2019",
+      location: " Bangalore, Karnataka (Remote)",
       description: "Building user interfaces and improving user experience.",
-      CompanyUrl: "/another-anupam.jpeg",
+      // CompanyUrl: "/another-anupam.jpeg",
       workContribution: {
         keyFeatures: [
           "Implemented responsive design",
@@ -52,11 +54,6 @@ function Experience() {
           >
             <summary className="flex cursor-pointer items-center justify-between">
               <div className="flex items-center gap-3">
-                <img
-                  src={exp.CompanyUrl}
-                  alt={`${exp.company} logo`}
-                  className="h-12 w-12 rounded-md border object-cover"
-                />
                 <div>
                   <div className="text-sm font-semibold text-primary">
                     {exp.company}
@@ -65,8 +62,12 @@ function Experience() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <span className="text-xs text-gray-500">{exp.duration}</span>
+              <div className="flex items-center gap-2">
+                <div className="flex flex-col">
+                  <span className="text-xs text-gray-500">{exp.duration}</span>
+
+                  <span className="text-xs text-gray-400">{exp.location}</span>
+                </div>
                 <svg
                   className="h-5 w-5 text-gray-400 transition-transform duration-200 group-open:rotate-180"
                   viewBox="0 0 20 20"

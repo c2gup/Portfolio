@@ -7,8 +7,7 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react"
 import Link from "next/link"
 import { Sun } from "lucide-react"
 import { Moon } from "lucide-react"
-
-
+import { useTheme } from "next-themes"
 
 function Navbar() {
   const [hoveredItem, setHoveredItem] = useState<number | null>(null)
@@ -24,6 +23,8 @@ function Navbar() {
   })
 
   let isDark = false
+
+  const { resolvedTheme, setTheme } = useTheme()
 
   const navItems = [
     {
@@ -56,7 +57,7 @@ function Navbar() {
           duration: 0.3,
           ease: "linear",
         }}
-        className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-2xl items-center justify-between rounded-full bg-white px-2 py-2 dark:bg-neutral-900"
+        className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-2xl items-center justify-between rounded-full bg-neutral-100 px-2 py-2 dark:bg-neutral-900"
       >
         <ul className="flex space-x-4">
           {navItems.map((item, idx) => (
@@ -77,6 +78,14 @@ function Navbar() {
             </Link>
           ))}
         </ul>
+
+        <button
+          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-100 transition-all duration-200 hover:scale-105 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+          aria-label="Toggle Theme"
+        >
+          {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
       </motion.div>
     </Container>
   )

@@ -1,18 +1,22 @@
 import Image from "next/image"
-import { X } from "lucide-react"
 
-
-import { VscGithub } from "react-icons/vsc"
-import { SlSocialLinkedin } from "react-icons/sl"
-import { SlSocialInstagram } from "react-icons/sl"
-
+import { RiTwitterXLine } from "react-icons/ri"
 import { MdOutlineEmail } from "react-icons/md"
+import { VscGithub } from "react-icons/vsc"
+import { SlSocialLinkedin, SlSocialInstagram } from "react-icons/sl"
 
 function Me() {
- 
   const icons = [
-    { label: "Close", href: "#", Icon: X },
-    { label: "Email", href: "mailto:anupam@example.com", Icon: MdOutlineEmail },
+    {
+      label: "X",
+      href: "https://x.com/your-username",
+      Icon: RiTwitterXLine,
+    },
+    {
+      label: "Email",
+      href: "mailto:anupam@example.com",
+      Icon: MdOutlineEmail,
+    },
     {
       label: "GitHub",
       href: "https://github.com/your-username",
@@ -29,6 +33,7 @@ function Me() {
       Icon: SlSocialInstagram,
     },
   ]
+
   return (
     <>
       <div className="flex gap-4">

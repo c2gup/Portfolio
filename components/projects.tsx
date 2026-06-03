@@ -111,7 +111,7 @@ function Projects() {
               delay: index * 0.1,
               ease: "easeInOut",
             }}
-            className="rounded-lg border border-gray-200 bg-white p-6 shadow-md transition-transform duration-200"
+            className="rounded-lg border-[.5] border-gray-50 p-6 shadow-md transition-transform duration-200"
           >
             <div className="group">
               <Image
