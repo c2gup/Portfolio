@@ -24,7 +24,7 @@ export default function Page() {
         <Me />
         <Experience />
         <Projects />
-        {/* <Footer /> */}
+        <Footer />
       </Container>
     </div>
   )

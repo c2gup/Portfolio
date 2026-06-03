@@ -1,35 +1,57 @@
+"use client"
+
+import { useState, useEffect } from "react"
 import Image from "next/image"
+import { motion, AnimatePresence } from "motion/react"
 
 import { RiTwitterXLine } from "react-icons/ri"
 import { MdOutlineEmail } from "react-icons/md"
 import { VscGithub } from "react-icons/vsc"
 import { SlSocialLinkedin, SlSocialInstagram } from "react-icons/sl"
 
+const taglines = [
+  "I build beautiful web experiences ✨",
+  "Full stack developer & creative thinker 🚀",
+  "Turning ideas into elegant code 💡",
+  "Passionate about clean UI & great UX 🎨",
+  "Open source enthusiast & lifelong learner 📚",
+  "AI enthusiast exploring the future of tech 🤖",
+]
+
 function Me() {
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % taglines.length)
+    }, 5000)
+    return () => clearInterval(interval)
+  }, [])
+
   const icons = [
     {
       label: "X",
-      href: "https://x.com/your-username",
+      href: "https://x.com/G2anupamGupta",
       Icon: RiTwitterXLine,
     },
     {
       label: "Email",
-      href: "mailto:anupam@example.com",
+      href: "mailto:anupamgupta.cse@gmail.com",
       Icon: MdOutlineEmail,
     },
     {
       label: "GitHub",
-      href: "https://github.com/your-username",
+      href: "https://github.com/c2gup",
       Icon: VscGithub,
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/your-linkedin",
+      href: "https://www.linkedin.com/in/anupamc2/",
       Icon: SlSocialLinkedin,
     },
     {
       label: "Instagram",
-      href: "https://instagram.com/your-instagram",
+      href: "https://www.instagram.com/anupam.gupta_c2/",
       Icon: SlSocialInstagram,
     },
   ]
@@ -47,14 +69,26 @@ function Me() {
           />
         </div>
 
-        <div className="">
+        <div>
           <h1 className="text-xl font-medium tracking-tight text-primary md:text-3xl">
             Anupam Gupta
           </h1>
-          <p className="max-w-lg pt-1 text-sm text-secondary md:text-base">
-            I am a software developer with a passion for creating innovative
-            solutions.
-          </p>
+
+          {/* Rotating tagline — single line, changes every 5s */}
+          <div className="relative mt-1 h-7 max-w-lg overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={index}
+                className="absolute inset-0 text-sm text-secondary md:text-base"
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -20, opacity: 0 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {taglines[index]}
+              </motion.p>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
 
@@ -89,3 +123,4 @@ function Me() {
 }
 
 export default Me
+

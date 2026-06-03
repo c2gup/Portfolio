@@ -81,7 +81,7 @@ function Navbar() {
 
         <button
           onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-100 transition-all duration-200 hover:scale-105 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-100 transition-all duration-200 hover:scale-105 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700"
           aria-label="Toggle Theme"
         >
           {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
