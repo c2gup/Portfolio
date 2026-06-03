@@ -8,6 +8,8 @@ import Link from "next/link"
 import { Sun } from "lucide-react"
 import { Moon } from "lucide-react"
 
+
+
 function Navbar() {
   const [hoveredItem, setHoveredItem] = useState<number | null>(null)
   const { scrollY } = useScroll()
