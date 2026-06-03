@@ -1,40 +1,94 @@
 "use client"
 
 import Image from "next/image"
-import { motion, useMotionValueEvent, useScroll } from "motion/react"
+import { motion } from "motion/react"
+import { FaReact, FaNodeJs } from "react-icons/fa"
+import { SiMongodb, SiNextdotjs, SiExpress, SiPostgresql } from "react-icons/si"
+
+import { TbTerminal2 } from "react-icons/tb"
 function Projects() {
   const ProjectItem = [
     {
-      title: "Backend web application",
-      description: "A web application built with Node.js and Express.",
-      technologies: ["Node.js", "Express", "MongoDB"],
-      liveLink: "https://github.com/yourusername/backend-web-app",
-      gitLink: "https://github.com/yourusername/backend-web-app",
-      PicUrl: "/anupam.jpeg",
+      title: "study",
+      description:
+        "Study-Point is a full-stack EdTech platform where instructors can create and sell courses, and students can enroll, learn, and track their course progress seamlessly",
+      technologies: [
+        {
+          name: "React",
+          icon: <FaReact size={16} />,
+        },
+        {
+          name: "Node.js",
+          icon: <FaNodeJs size={16} />,
+        },
+        {
+          name: "Express",
+          icon: <SiExpress size={16} />,
+        },
+        {
+          name: "MongoDB",
+          icon: <SiMongodb size={16} />,
+        },
+      ],
+      liveLink: "https://study-front-eta.vercel.app/",
+      gitLink: "https://github.com/c2gup/Studay-Point",
+      PicUrl: "/study.png",
     },
     {
-      title: "Backend web application",
-      description: "A web application built with Node.js and Express.",
-      technologies: ["Node.js", "Express", "MongoDB"],
-      liveLink: "https://github.com/yourusername/backend-web-app",
-      gitLink: "https://github.com/yourusername/backend-web-app",
-      PicUrl: "/anupam.jpeg",
+      title: "Coder",
+      description:
+        "Coder is a modern frontend generator built specifically for Next.js applications. ",
+      technologies: [
+        {
+          name: "Next.js",
+          icon: <SiNextdotjs size={16} />,
+        },
+        {
+          name: "E2B",
+          icon: <TbTerminal2 size={16} />,
+        },
+        {
+          name: "Node.js",
+          icon: <FaNodeJs size={16} />,
+        },
+        {
+          name: "Express",
+          icon: <SiExpress size={16} />,
+        },
+        {
+          name: "PostgreSQL",
+          icon: <SiPostgresql size={16} />,
+        },
+      ],
+      liveLink: "https://coder-wine.vercel.app",
+      gitLink: "https://github.com/c2gup/coder",
+      PicUrl: "/coder.png",
     },
     {
-      title: "Backend web application",
-      description: "A web application built with Node.js and Express.",
-      technologies: ["Node.js", "Express", "MongoDB"],
-      liveLink: "https://github.com/yourusername/backend-web-app",
-      gitLink: "https://github.com/yourusername/backend-web-app",
-      PicUrl: "/anupam.jpeg",
-    },
-    {
-      title: "Backend web application",
-      description: "A web application built with Node.js and Express.",
-      technologies: ["Node.js", "Express", "MongoDB"],
-      liveLink: "https://github.com/yourusername/backend-web-app",
-      gitLink: "https://github.com/yourusername/backend-web-app",
-      PicUrl: "/anupam.jpeg",
+      title: "Pic Store",
+      description:
+        "Pic-Store: A multi-vendor e-commerce platform for photographers, featuring user and seller dashboards, real-time analytics, and a seamless buying experience. Built with modern web technologies.",
+      technologies: [
+        {
+          name: "React",
+          icon: <FaReact size={16} />,
+        },
+        {
+          name: "Node.js",
+          icon: <FaNodeJs size={16} />,
+        },
+        {
+          name: "Express",
+          icon: <SiExpress size={16} />,
+        },
+        {
+          name: "MongoDB",
+          icon: <SiMongodb size={16} />,
+        },
+      ],
+      liveLink: "https://pic-prism-my.vercel.app/",
+      gitLink: "https://github.com/c2gup/PicStore",
+      PicUrl: "/pic.png",
     },
   ]
 
@@ -78,7 +132,9 @@ function Projects() {
                   key={index}
                   className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600"
                 >
-                  {tech}
+                  <div className="flex items-center gap-1">
+                    {tech.icon} {tech.name}
+                  </div>
                 </span>
               ))}
             </div>
