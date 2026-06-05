@@ -74,7 +74,10 @@ function Navbar() {
                   className="absolute inset-0 bottom-0 h-full w-full rounded-md bg-neutral-200 dark:bg-neutral-100"
                 />
               )}
-              <span className="relative z-10"> {item.title}</span>
+              <span className="relative z-10 dark:hover:text-black">
+                {" "}
+                {item.title}
+              </span>
             </Link>
           ))}
         </ul>

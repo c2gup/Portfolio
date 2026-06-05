@@ -49,13 +49,15 @@ function Experience() {
       title: "Junior Developer",
       company: "Cunard AI",
       duration: "Feb 2025 - Mar 2026",
-      description: "Developing and maintaining web applications.",
       location: "London, England (Remote)",
+      description: "Building scalable MERN and AI-powered applications.",
       workContribution: {
         keyFeatures: [
-          "Implemented responsive design",
-          "Optimized application performance",
-          "Collaborated with cross-functional teams",
+          "Built 3+ full-stack MERN applications with 25% faster load times.",
+          "Developed an AI resume screening platform using OpenAI & LangChain.",
+
+          "Resolved 20+ production issues and delivered client-facing features.",
+          "Improved API and frontend performance by 20%.",
         ],
       },
     },
@@ -64,12 +66,14 @@ function Experience() {
       company: "Healthmudraa",
       duration: "Aug 2024 - Dec 2024",
       location: "Bangalore, Karnataka (Remote)",
-      description: "Building user interfaces and improving user experience.",
+      description: "Developed healthcare management solutions and APIs.",
       workContribution: {
         keyFeatures: [
-          "Implemented responsive design",
-          "Optimized application performance",
-          "Collaborated with cross-functional teams",
+          "Built a Doctor Management Dashboard for healthcare operations.",
+          "Improved workflow efficiency by 30% through process automation.",
+          "Developed 8+ scalable REST APIs.",
+          "Optimized database queries, boosting performance by 20%.",
+          "Collaborated in Agile development and feature releases.",
         ],
       },
     },
@@ -102,7 +106,7 @@ function Experience() {
           <motion.details
             key={index}
             variants={cardVariants}
-            className="group rounded-lg border border-gray-200 bg-card p-4 transition-shadow duration-300 hover:shadow-md [&_summary::-webkit-details-marker]:hidden dark:border-zinc-800 dark:hover:shadow-zinc-900/40"
+            className="group bg-card rounded-lg border border-gray-200 p-4 transition-shadow duration-300 hover:shadow-md dark:border-zinc-800 dark:hover:shadow-zinc-900/40 [&_summary::-webkit-details-marker]:hidden"
           >
             <summary className="flex cursor-pointer items-center justify-between">
               <div className="flex items-center gap-3">
@@ -110,9 +114,7 @@ function Experience() {
                   <div className="text-sm font-semibold text-primary">
                     {exp.company}
                   </div>
-                  <div className="text-xs text-secondary">
-                    {exp.title}
-                  </div>
+                  <div className="text-xs text-secondary">{exp.title}</div>
                 </div>
               </div>
 
@@ -144,15 +146,13 @@ function Experience() {
             </summary>
 
             <div className="mt-3 border-t border-gray-100 pt-3 dark:border-zinc-800">
-              <p className="text-sm text-secondary">
-                {exp.description}
-              </p>
+              <p className="text-sm text-secondary">{exp.description}</p>
 
               {exp.workContribution?.keyFeatures && (
                 <div className="mt-4">
                   <div className="mb-3 h-px w-16 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" />
 
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                  <h4 className="text-xs font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
                     Key Contributions
                   </h4>
 
