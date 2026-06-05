@@ -33,15 +33,15 @@ function Navbar() {
     },
     {
       title: "About",
-      href: "/about",
+      href: "/",
     },
     {
       title: "Projects",
-      href: "/projects",
+      href: "/",
     },
     {
       title: "Contact",
-      href: "/contact",
+      href: "/",
     },
   ]
 
