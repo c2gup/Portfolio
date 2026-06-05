@@ -1,9 +1,10 @@
 "use client"
 
 import React from "react"
-import { motion } from "motion/react"
+import { motion, type Variants } from "motion/react"
+import { easeOut } from "motion"
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
@@ -12,21 +13,33 @@ const containerVariants = {
   },
 }
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
+const cardVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: "easeOut" as const },
+    transition: {
+      duration: 0.5,
+      ease: easeOut,
+    },
   },
 }
 
-const featureVariants = {
-  hidden: { opacity: 0, x: -12 },
+const featureVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    x: -12,
+  },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.35, ease: "easeOut" as const },
+    transition: {
+      duration: 0.35,
+      ease: easeOut,
+    },
   },
 }
 
@@ -50,7 +63,7 @@ function Experience() {
       title: "Full Stack Developer",
       company: "Healthmudraa",
       duration: "Aug 2024 - Dec 2024",
-      location: " Bangalore, Karnataka (Remote)",
+      location: "Bangalore, Karnataka (Remote)",
       description: "Building user interfaces and improving user experience.",
       workContribution: {
         keyFeatures: [
@@ -70,7 +83,10 @@ function Experience() {
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.4 }}
+        transition={{
+          duration: 0.4,
+          ease: easeOut,
+        }}
       >
         Experience
       </motion.h2>
@@ -94,7 +110,9 @@ function Experience() {
                   <div className="text-sm font-semibold text-primary">
                     {exp.company}
                   </div>
-                  <div className="text-xs text-secondary">{exp.title}</div>
+                  <div className="text-xs text-secondary">
+                    {exp.title}
+                  </div>
                 </div>
               </div>
 
@@ -107,6 +125,7 @@ function Experience() {
                     {exp.location}
                   </span>
                 </div>
+
                 <svg
                   className="h-5 w-5 text-gray-400 transition-transform duration-300 group-open:rotate-180 dark:text-zinc-500"
                   viewBox="0 0 20 20"
@@ -114,7 +133,7 @@ function Experience() {
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
-                    d="M6 8l4 4 4-4"
+                    d="M6 8L10 12L14 8"
                     stroke="currentColor"
                     strokeWidth="1.5"
                     strokeLinecap="round"
@@ -125,14 +144,15 @@ function Experience() {
             </summary>
 
             <div className="mt-3 border-t border-gray-100 pt-3 dark:border-zinc-800">
-              <p className="text-sm text-secondary">{exp.description}</p>
+              <p className="text-sm text-secondary">
+                {exp.description}
+              </p>
 
               {exp.workContribution?.keyFeatures && (
                 <div className="mt-4">
-                  {/* Accent gradient line */}
                   <div className="mb-3 h-px w-16 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" />
 
-                  <h4 className="text-xs font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
                     Key Contributions
                   </h4>
 
@@ -143,21 +163,23 @@ function Experience() {
                     whileInView="visible"
                     viewport={{ once: true }}
                   >
-                    {exp.workContribution.keyFeatures.map((feature, fi) => (
-                      <motion.li
-                        key={fi}
-                        variants={featureVariants}
-                        className="flex items-start gap-2.5"
-                      >
-                        {/* Diamond bullet */}
-                        <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center">
-                          <span className="inline-block h-1.5 w-1.5 rotate-45 rounded-sm bg-gradient-to-br from-blue-500 to-purple-500" />
-                        </span>
-                        <span className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                          {feature}
-                        </span>
-                      </motion.li>
-                    ))}
+                    {exp.workContribution.keyFeatures.map(
+                      (feature, featureIndex) => (
+                        <motion.li
+                          key={featureIndex}
+                          variants={featureVariants}
+                          className="flex items-start gap-2.5"
+                        >
+                          <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center">
+                            <span className="inline-block h-1.5 w-1.5 rotate-45 rounded-sm bg-gradient-to-br from-blue-500 to-purple-500" />
+                          </span>
+
+                          <span className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                            {feature}
+                          </span>
+                        </motion.li>
+                      )
+                    )}
                   </motion.ul>
                 </div>
               )}
