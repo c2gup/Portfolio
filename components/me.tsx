@@ -10,11 +10,11 @@ import { VscGithub } from "react-icons/vsc"
 import { SlSocialLinkedin, SlSocialInstagram } from "react-icons/sl"
 
 const taglines = [
-  "I build beautiful web experiences ✨",
-  "Full stack developer & creative thinker 🚀",
-  "Turning ideas into elegant code 💡",
+  "Freelancer",
+  "Full stack developer  ",
+
   "Passionate about clean UI & great UX 🎨",
-  "Open source enthusiast & lifelong learner 📚",
+  "Open source contributor 🌍",
   "AI enthusiast exploring the future of tech 🤖",
 ]
 
@@ -103,7 +103,7 @@ function Me() {
           </div>
 
           {/* Rotating tagline — single line, changes every 5s */}
-          <div className="relative mt-1 h-7 max-w-lg overflow-hidden">
+          <div className="relative mt-1 h-auto min-h-7 max-w-lg">
             <AnimatePresence mode="wait">
               <motion.p
                 key={index}
