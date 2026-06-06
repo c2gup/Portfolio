@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import { motion, type Variants } from "motion/react"
 import { easeOut } from "motion"
 
