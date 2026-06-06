@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import { motion, AnimatePresence } from "motion/react"
+import { motion, AnimatePresence } from "framer-motion"
 
 import { RiTwitterXLine } from "react-icons/ri"
 import { MdOutlineEmail } from "react-icons/md"
@@ -59,14 +59,25 @@ function Me() {
   return (
     <>
       <div className="flex gap-4">
-        <div>
+        <div className="group relative cursor-pointer">
           <Image
-            src="/anupam.jpeg"
+            src="/dp.jpeg"
             alt="Anupam Gupta"
             width={100}
             height={100}
-            className="rounded-full"
+            className="h-28 w-20 rounded-md transition-transform duration-300 group-hover:scale-110"
           />
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+              <Image
+                src="/dp.jpeg"
+                alt="Anupam Gupta"
+                width={400}
+                height={400}
+                className="h-auto max-h-[80vh] w-auto max-w-[80vw] rounded-lg"
+              />
+            </div>
+          </div>
         </div>
 
         <div>
@@ -123,4 +134,3 @@ function Me() {
 }
 
 export default Me
-
