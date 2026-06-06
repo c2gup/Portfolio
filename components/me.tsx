@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 
-import { RiTwitterXLine } from "react-icons/ri"
+import { RiTwitterXLine, RiVolumeUpFill } from "react-icons/ri"
 import { MdOutlineEmail } from "react-icons/md"
 import { VscGithub } from "react-icons/vsc"
 import { SlSocialLinkedin, SlSocialInstagram } from "react-icons/sl"
@@ -56,6 +56,11 @@ function Me() {
     },
   ]
 
+  const playNamePronunciation = () => {
+    const audio = new Audio("/pronunciation.mp3")
+    audio.play()
+  }
+
   return (
     <>
       <div className="flex gap-4">
@@ -81,9 +86,21 @@ function Me() {
         </div>
 
         <div>
-          <h1 className="text-xl font-medium tracking-tight text-primary md:text-3xl">
-            Anupam Gupta
-          </h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-medium tracking-tight text-primary md:text-3xl">
+              Anupam Gupta
+            </h1>
+            <button
+              onClick={playNamePronunciation}
+              aria-label="Play name pronunciation"
+              className="group relative flex items-center justify-center rounded p-1 hover:bg-accent/10"
+            >
+              <RiVolumeUpFill className="h-5 w-5 text-secondary transition-colors group-hover:text-primary" />
+              <span className="pointer-events-none absolute -top-7 scale-0 rounded bg-gray-900 px-2 py-1 text-xs text-white transition-all group-hover:scale-100 dark:bg-gray-200 dark:text-gray-900">
+                Pronounce
+              </span>
+            </button>
+          </div>
 
           {/* Rotating tagline — single line, changes every 5s */}
           <div className="relative mt-1 h-7 max-w-lg overflow-hidden">
