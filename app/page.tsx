@@ -21,9 +21,15 @@ export default function Page() {
           solutions.
         </p> */}
 
-        <Me />
-        <Experience />
-        <Projects />
+        <section id="about" className="scroll-mt-20">
+          <Me />
+        </section>
+        <section id="experience" className="scroll-mt-20">
+          <Experience />
+        </section>
+        <section id="projects" className="scroll-mt-20">
+          <Projects />
+        </section>
         <Footer />
       </Container>
     </div>

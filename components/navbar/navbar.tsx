@@ -29,15 +29,15 @@ function Navbar() {
   const navItems = [
     {
       title: "Home",
-      href: "/",
+      href: "#about",
     },
     {
       title: "About",
-      href: "/",
+      href: "#about",
     },
     {
       title: "Projects",
-      href: "/",
+      href: "#projects",
     },
     {
       title: "Resume",
