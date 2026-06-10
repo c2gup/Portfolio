@@ -40,8 +40,8 @@ function Navbar() {
       href: "/",
     },
     {
-      title: "Contact",
-      href: "/",
+      title: "Resume",
+      href: "/Anupam_Gupta.pdf",
     },
   ]
 
@@ -64,6 +64,8 @@ function Navbar() {
             <Link
               key={item.title}
               href={item.href}
+              target={item.title === "Resume" ? "_blank" : undefined}
+              rel={item.title === "Resume" ? "noopener noreferrer" : undefined}
               onMouseEnter={() => setHoveredItem(idx)}
               onMouseLeave={() => setHoveredItem(null)}
               className="relative rounded-md px-3 py-1.5 text-sm font-medium text-primary transition-colors"
