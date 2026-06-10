@@ -12,7 +12,7 @@ export const metadata = {
 export default function Page() {
   return (
     <div className="flex min-h-screen items-start justify-start">
-      <Container className="md:pd-10 min-h-[200vh] p-4 md:pt-20">
+      <Container className="min-h-screen p-4 md:pb-10 md:pt-20">
         {/* <h1 className="text-2xl font-bold tracking-tight text-primary md:text-4xl">
           Hello there!
         </h1>

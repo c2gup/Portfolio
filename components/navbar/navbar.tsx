@@ -49,35 +49,35 @@ function Navbar() {
     <Container>
       <motion.div
         animate={{
-          width: scrolled ? "500px" : "1000px",
+          width: scrolled ? "400px" : "100%",
           y: scrolled ? 10 : 0,
           boxShadow: scrolled ? "var(--shadow-accents)" : "none",
         }}
         transition={{
           duration: 0.3,
-          ease: "linear",
+          ease: "easeInOut",
         }}
-        className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-2xl items-center justify-between rounded-full bg-neutral-100 px-2 py-2 dark:bg-neutral-900"
+        className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-2xl items-center justify-between rounded-full bg-neutral-100/80 px-4 py-2 backdrop-blur-md dark:bg-neutral-900/80"
       >
-        <ul className="flex space-x-4">
+        <ul className="flex items-center space-x-2">
           {navItems.map((item, idx) => (
             <Link
               key={item.title}
               href={item.href}
               onMouseEnter={() => setHoveredItem(idx)}
               onMouseLeave={() => setHoveredItem(null)}
-              className="relative px-2 py-1 text-sm text-primary"
+              className="relative rounded-md px-3 py-1.5 text-sm font-medium text-primary transition-colors"
             >
-              {hoveredItem == idx && (
+              {hoveredItem === idx && (
                 <motion.span
                   layoutId="hovered-span"
-                  className="absolute inset-0 bottom-0 h-full w-full rounded-md bg-neutral-200 dark:bg-neutral-100"
+                  className="absolute inset-0 z-0 rounded-md bg-neutral-200 dark:bg-neutral-800"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                 />
               )}
-              <span className="relative z-10 dark:hover:text-black">
-                {" "}
-                {item.title}
-              </span>
+              <span className="relative z-10">{item.title}</span>
             </Link>
           ))}
         </ul>
