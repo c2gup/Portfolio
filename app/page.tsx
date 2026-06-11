@@ -3,6 +3,9 @@ import Experience from "@/components/exprience"
 import Footer from "@/components/footer"
 import Me from "@/components/me"
 import Projects from "@/components/projects"
+import TechStack from "@/components/tech-stack"
+import Education from "@/components/education"
+import GithubActivity from "@/components/github-activity"
 
 export const metadata = {
   title: "Anupam Gupta",
@@ -27,8 +30,17 @@ export default function Page() {
         <section id="experience" className="scroll-mt-20">
           <Experience />
         </section>
+        <section id="tech-stack" className="scroll-mt-20">
+          <TechStack />
+        </section>
         <section id="projects" className="scroll-mt-20">
           <Projects />
+        </section>
+        <section id="education" className="scroll-mt-20">
+          <Education />
+        </section>
+        <section id="github" className="scroll-mt-20">
+          <GithubActivity />
         </section>
         <Footer />
       </Container>
