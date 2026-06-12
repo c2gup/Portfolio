@@ -13,7 +13,6 @@ function Navbar() {
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState<boolean>(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const [isTransitioning, setIsTransitioning] = useState(false)
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest > 20) {
@@ -37,24 +36,22 @@ function Navbar() {
   ]
 
   const handleThemeToggle = () => {
-    if (isTransitioning) return
-    
-    // Fallback if View Transitions API is not supported
     if (!document.startViewTransition) {
       setTheme(resolvedTheme === "dark" ? "light" : "dark")
       return
     }
+
+    const rect = buttonRef.current?.getBoundingClientRect()
+    if (!rect) return
+
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
 
     const transition = document.startViewTransition(() => {
       setTheme(resolvedTheme === "dark" ? "light" : "dark")
     })
 
     transition.ready.then(() => {
-      const rect = buttonRef.current?.getBoundingClientRect()
-      if (!rect) return
-
-      const x = rect.left + rect.width / 2
-      const y = rect.top + rect.height / 2
       const endRadius = Math.hypot(
         Math.max(x, innerWidth - x),
         Math.max(y, innerHeight - y)
@@ -68,7 +65,7 @@ function Navbar() {
           ],
         },
         {
-          duration: 500,
+          duration: 400,
           easing: "ease-in-out",
           pseudoElement: "::view-transition-new(root)",
         }
@@ -84,17 +81,17 @@ function Navbar() {
           animation: none;
           mix-blend-mode: normal;
         }
+        ::view-transition-old(root) {
+          z-index: 1;
+        }
+        ::view-transition-new(root) {
+          z-index: 9999;
+        }
         .dark::view-transition-old(root) {
           z-index: 1;
         }
         .dark::view-transition-new(root) {
-          z-index: 999;
-        }
-        ::view-transition-old(root) {
-          z-index: 999;
-        }
-        ::view-transition-new(root) {
-          z-index: 1;
+          z-index: 9999;
         }
       `}</style>
       
@@ -121,7 +118,7 @@ function Navbar() {
                     rel="noopener noreferrer"
                     onMouseEnter={() => setHoveredItem(idx)}
                     onMouseLeave={() => setHoveredItem(null)}
-                    className="relative block rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors hover:text-primary"
+                    className="relative block rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors cursor-pointer"
                   >
                     {hoveredItem === idx && (
                       <motion.span
@@ -139,7 +136,7 @@ function Navbar() {
                     href={item.href}
                     onMouseEnter={() => setHoveredItem(idx)}
                     onMouseLeave={() => setHoveredItem(null)}
-                    className="relative block rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors hover:text-primary"
+                    className="relative block rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors cursor-pointer"
                   >
                     {hoveredItem === idx && (
                       <motion.span
@@ -160,7 +157,7 @@ function Navbar() {
           <button
             ref={buttonRef}
             onClick={handleThemeToggle}
-            className="group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-neutral-200/50 transition-all hover:bg-neutral-300/50 dark:bg-neutral-800/50 dark:hover:bg-neutral-700/50"
+            className="group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-neutral-200/50 transition-all hover:bg-neutral-300/50 dark:bg-neutral-800/50 dark:hover:bg-neutral-700/50 cursor-pointer"
             aria-label="Toggle Theme"
           >
             <AnimatePresence mode="wait" initial={false}>
