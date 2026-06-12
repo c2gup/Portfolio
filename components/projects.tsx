@@ -2,10 +2,10 @@
 
 import Image from "next/image"
 import { motion } from "motion/react"
-import { FaReact, FaNodeJs } from "react-icons/fa"
+import { FaReact, FaNodeJs, FaExternalLinkAlt, FaGithub } from "react-icons/fa"
 import { SiMongodb, SiNextdotjs, SiExpress, SiPostgresql } from "react-icons/si"
-
 import { TbTerminal2 } from "react-icons/tb"
+
 function Projects() {
   const ProjectItem = [
     {
@@ -15,19 +15,19 @@ function Projects() {
       technologies: [
         {
           name: "React",
-          icon: <FaReact size={16} />,
+          icon: <FaReact size={14} className="text-[#61DAFB]" />,
         },
         {
           name: "Node.js",
-          icon: <FaNodeJs size={16} />,
+          icon: <FaNodeJs size={14} className="text-[#339933]" />,
         },
         {
           name: "Express",
-          icon: <SiExpress size={16} />,
+          icon: <SiExpress size={14} className="dark:text-white" />,
         },
         {
           name: "MongoDB",
-          icon: <SiMongodb size={16} />,
+          icon: <SiMongodb size={14} className="text-[#47A248]" />,
         },
       ],
       liveLink: "https://study-front-eta.vercel.app/",
@@ -41,23 +41,23 @@ function Projects() {
       technologies: [
         {
           name: "Next.js",
-          icon: <SiNextdotjs size={16} />,
+          icon: <SiNextdotjs size={14} className="dark:text-white" />,
         },
         {
           name: "E2B",
-          icon: <TbTerminal2 size={16} />,
+          icon: <TbTerminal2 size={14} className="text-blue-500" />,
         },
         {
           name: "Node.js",
-          icon: <FaNodeJs size={16} />,
+          icon: <FaNodeJs size={14} className="text-[#339933]" />,
         },
         {
           name: "Express",
-          icon: <SiExpress size={16} />,
+          icon: <SiExpress size={14} className="dark:text-white" />,
         },
         {
           name: "PostgreSQL",
-          icon: <SiPostgresql size={16} />,
+          icon: <SiPostgresql size={14} className="text-[#4169E1]" />,
         },
       ],
       liveLink: "https://coder-wine.vercel.app",
@@ -71,19 +71,19 @@ function Projects() {
       technologies: [
         {
           name: "React",
-          icon: <FaReact size={16} />,
+          icon: <FaReact size={14} className="text-[#61DAFB]" />,
         },
         {
           name: "Node.js",
-          icon: <FaNodeJs size={16} />,
+          icon: <FaNodeJs size={14} className="text-[#339933]" />,
         },
         {
           name: "Express",
-          icon: <SiExpress size={16} />,
+          icon: <SiExpress size={14} className="dark:text-white" />,
         },
         {
           name: "MongoDB",
-          icon: <SiMongodb size={16} />,
+          icon: <SiMongodb size={14} className="text-[#47A248]" />,
         },
       ],
       liveLink: "https://pic-prism-my.vercel.app/",
@@ -93,65 +93,96 @@ function Projects() {
   ]
 
   return (
-    <>
-      <div className="mt-10 mb-5">
+    <section id="projects" className="mt-16">
+      <div className="mb-8">
         <h2 className="text-2xl font-medium tracking-tight text-primary md:text-2xl">
-          Projects
+          Featured Projects
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         {ProjectItem.map((project, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, filter: "blur(10px)", y: 10 }}
-            whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{
               duration: 0.5,
               delay: index * 0.1,
-              ease: "easeInOut",
             }}
-            className="rounded-lg border-[.5] border-gray-50 p-6 shadow-md transition-transform duration-200"
+            className="group relative flex flex-col rounded-3xl border border-neutral-100 bg-neutral-50/50 p-6 transition-all duration-300 hover:border-neutral-200 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700"
           >
-            <div className="group">
-              <Image
-                src={project.PicUrl}
-                alt={project.title}
-                className="mb-4 h-32 w-full rounded-md object-cover transition duration-100 group-hover:blur-[3px]"
-                width={150}
-                height={150}
-              />
-            </div>
-            <h3 className="text-lg font-semibold text-primary">
-              {project.title}
-            </h3>
-            <p className="mt-2 text-sm text-secondary">{project.description}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {project.technologies.map((tech, index) => (
-                <span
-                  key={index}
-                  className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600"
-                >
-                  <div className="flex items-center gap-1">
-                    {tech.icon} {tech.name}
-                  </div>
-                </span>
-              ))}
-            </div>
-            <div className="mt-4 flex justify-between">
+            {/* Action Buttons Top Right */}
+            <div className="absolute top-8 right-8 z-20 flex gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <a
+                href={project.gitLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-sm backdrop-blur-sm transition-transform hover:scale-110 dark:bg-zinc-800/90 dark:text-zinc-100"
+                aria-label="View Source on GitHub"
+              >
+                <FaGithub size={18} />
+              </a>
               <a
                 href={project.liveLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-blue-500 hover:underline"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-sm transition-transform hover:scale-110"
+                aria-label="View Live Demo"
+              >
+                <FaExternalLinkAlt size={16} />
+              </a>
+            </div>
+
+            <div className="relative mb-6 h-52 w-full overflow-hidden rounded-2xl">
+              <Image
+                src={project.PicUrl}
+                alt={project.title}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                width={500}
+                height={300}
+              />
+              <div className="absolute inset-0 bg-black/5 transition-colors group-hover:bg-black/20" />
+            </div>
+
+            <div className="flex flex-col flex-grow">
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="text-xl font-bold text-primary capitalize">
+                  {project.title}
+                </h3>
+              </div>
+              
+              <p className="mb-6 text-sm leading-relaxed text-secondary line-clamp-3">
+                {project.description}
+              </p>
+
+              <div className="mt-auto flex flex-wrap gap-2">
+                {project.technologies.map((tech, techIndex) => (
+                  <div
+                    key={techIndex}
+                    className="flex items-center gap-1.5 rounded-full border border-neutral-200/50 bg-white/50 px-3 py-1.5 dark:border-zinc-700/50 dark:bg-zinc-800/50 transition-colors hover:border-primary/30"
+                  >
+                    {tech.icon}
+                    <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400">
+                      {tech.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            {/* Mobile links visible always */}
+            <div className="mt-6 flex gap-4 md:hidden">
+              <a
+                href={project.liveLink}
+                className="text-xs font-semibold text-primary underline underline-offset-4"
               >
                 Live Demo
               </a>
               <a
                 href={project.gitLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-blue-500 hover:underline"
+                className="text-xs font-semibold text-secondary underline underline-offset-4"
               >
                 GitHub
               </a>
@@ -159,7 +190,7 @@ function Projects() {
           </motion.div>
         ))}
       </div>
-    </>
+    </section>
   )
 }
 

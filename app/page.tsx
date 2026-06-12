@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { Container } from "@/components/container"
-import Experience from "@/components/exprience"
+import Experience from "@/components/experience"
 import Footer from "@/components/footer"
 import Me from "@/components/me"
 import Projects from "@/components/projects"
