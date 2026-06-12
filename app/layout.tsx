@@ -1,5 +1,5 @@
 import { Geist_Mono, Inter } from "next/font/google"
-
+import { GoogleAnalytics } from "@next/third-parties/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
@@ -37,6 +37,7 @@ export default function RootLayout({
           {children}
         </ThemeProvider>
       </body>
+      <GoogleAnalytics gaId="G-Y2NBZPFSP2" />
     </html>
   )
 }
