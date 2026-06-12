@@ -85,20 +85,18 @@ function Experience() {
                 onClick={() => setExpandedIndex(isExpanded ? null : index)}
                 className="flex w-full items-start justify-between p-4 text-left"
               >
-                <div className="flex gap-3">
-                  <div className="mt-1">
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-base font-semibold text-primary">
+                      {exp.company}
+                    </h3>
                     <ChevronRight
-                      className={`h-4 w-4 text-zinc-400 transition-transform duration-300 ${
+                      className={`h-3.5 w-3.5 text-zinc-400 transition-transform duration-300 ${
                         isExpanded ? "rotate-90 text-primary" : ""
                       }`}
                     />
                   </div>
-                  <div>
-                    <h3 className="text-base font-semibold text-primary">
-                      {exp.company}
-                    </h3>
-                    <p className="text-sm text-secondary">{exp.title}</p>
-                  </div>
+                  <p className="text-sm text-secondary">{exp.title}</p>
                 </div>
                 <div className="hidden flex-col items-end sm:flex">
                   <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
@@ -124,7 +122,7 @@ function Experience() {
                         {exp.description}
                       </p>
                       <motion.ul 
-                        className="space-y-2.5"
+                        className="group/list space-y-2 rounded-xl p-3 transition-all hover:bg-neutral-100/40 hover:shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] dark:hover:bg-zinc-800/20 dark:hover:shadow-none cursor-pointer border border-transparent hover:border-neutral-200/50 dark:hover:border-zinc-700/30"
                         variants={containerVariants}
                         initial="hidden"
                         animate="visible"
@@ -133,9 +131,10 @@ function Experience() {
                           <motion.li 
                             key={idx} 
                             variants={itemVariants}
-                            className="flex items-start gap-3"
+                            whileHover={{ x: 2 }}
+                            className="flex items-start gap-3 transition-colors group-hover/list:text-primary"
                           >
-                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary/60" />
+                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary/60 transition-transform group-hover/list:scale-125" />
                             <span className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                               {feature}
                             </span>

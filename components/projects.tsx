@@ -13,10 +13,22 @@ function Projects() {
       description:
         "Study-Point is a full-stack EdTech platform where instructors can create and sell courses, and students can enroll, learn, and track their course progress seamlessly",
       technologies: [
-        { name: "React", icon: <FaReact size={12} className="text-[#61DAFB]" /> },
-        { name: "Node.js", icon: <FaNodeJs size={12} className="text-[#339933]" /> },
-        { name: "Express", icon: <SiExpress size={12} className="dark:text-white" /> },
-        { name: "MongoDB", icon: <SiMongodb size={12} className="text-[#47A248]" /> },
+        {
+          name: "React",
+          icon: <FaReact size={12} className="text-[#61DAFB]" />,
+        },
+        {
+          name: "Node.js",
+          icon: <FaNodeJs size={12} className="text-[#339933]" />,
+        },
+        {
+          name: "Express",
+          icon: <SiExpress size={12} className="dark:text-white" />,
+        },
+        {
+          name: "MongoDB",
+          icon: <SiMongodb size={12} className="text-[#47A248]" />,
+        },
       ],
       liveLink: "https://study-front-eta.vercel.app/",
       gitLink: "https://github.com/c2gup/Studay-Point",
@@ -27,10 +39,22 @@ function Projects() {
       description:
         "Coder is a modern frontend generator built specifically for Next.js applications. ",
       technologies: [
-        { name: "Next.js", icon: <SiNextdotjs size={12} className="dark:text-white" /> },
-        { name: "E2B", icon: <TbTerminal2 size={12} className="text-blue-500" /> },
-        { name: "Node.js", icon: <FaNodeJs size={12} className="text-[#339933]" /> },
-        { name: "PostgreSQL", icon: <SiPostgresql size={12} className="text-[#4169E1]" /> },
+        {
+          name: "Next.js",
+          icon: <SiNextdotjs size={12} className="dark:text-white" />,
+        },
+        {
+          name: "E2B",
+          icon: <TbTerminal2 size={12} className="text-blue-500" />,
+        },
+        {
+          name: "Node.js",
+          icon: <FaNodeJs size={12} className="text-[#339933]" />,
+        },
+        {
+          name: "PostgreSQL",
+          icon: <SiPostgresql size={12} className="text-[#4169E1]" />,
+        },
       ],
       liveLink: "https://coder-wine.vercel.app",
       gitLink: "https://github.com/c2gup/coder",
@@ -41,10 +65,22 @@ function Projects() {
       description:
         "Pic-Store: A multi-vendor e-commerce platform for photographers, featuring user and seller dashboards, real-time analytics, and a seamless buying experience.",
       technologies: [
-        { name: "React", icon: <FaReact size={12} className="text-[#61DAFB]" /> },
-        { name: "Node.js", icon: <FaNodeJs size={12} className="text-[#339933]" /> },
-        { name: "Express", icon: <SiExpress size={12} className="dark:text-white" /> },
-        { name: "MongoDB", icon: <SiMongodb size={12} className="text-[#47A248]" /> },
+        {
+          name: "React",
+          icon: <FaReact size={12} className="text-[#61DAFB]" />,
+        },
+        {
+          name: "Node.js",
+          icon: <FaNodeJs size={12} className="text-[#339933]" />,
+        },
+        {
+          name: "Express",
+          icon: <SiExpress size={12} className="dark:text-white" />,
+        },
+        {
+          name: "MongoDB",
+          icon: <SiMongodb size={12} className="text-[#47A248]" />,
+        },
       ],
       liveLink: "https://pic-prism-my.vercel.app/",
       gitLink: "https://github.com/c2gup/PicStore",
@@ -68,7 +104,7 @@ function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="group relative flex flex-col overflow-hidden rounded-3xl border border-neutral-100 bg-neutral-50/50 transition-all duration-300 hover:border-neutral-200 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700"
+            className="group relative flex flex-col overflow-hidden rounded-lg border border-neutral-100 bg-neutral-50/50 transition-all duration-300 hover:border-neutral-200 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700"
           >
             {/* Image section with no padding */}
             <div className="relative aspect-video w-full overflow-hidden">
@@ -93,7 +129,7 @@ function Projects() {
                     href={project.gitLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-zinc-500 hover:text-primary transition-colors cursor-pointer"
+                    className="cursor-pointer text-zinc-500 transition-colors hover:text-primary"
                     aria-label="GitHub"
                   >
                     <FaGithub size={18} />
@@ -102,15 +138,15 @@ function Projects() {
                     href={project.liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-zinc-500 hover:text-primary transition-colors cursor-pointer"
+                    className="cursor-pointer text-zinc-500 transition-colors hover:text-primary"
                     aria-label="Live Demo"
                   >
                     <FaExternalLinkAlt size={16} />
                   </a>
                 </div>
               </div>
-              
-              <p className="mb-6 text-sm leading-relaxed text-secondary line-clamp-2">
+
+              <p className="mb-6 line-clamp-2 text-sm leading-relaxed text-secondary">
                 {project.description}
               </p>
 
@@ -118,7 +154,7 @@ function Projects() {
                 {project.technologies.map((tech, techIndex) => (
                   <div
                     key={techIndex}
-                    className="flex items-center gap-1.5 rounded-lg border border-neutral-200/50 bg-white/50 px-2 py-1 dark:border-zinc-700/50 dark:bg-zinc-800/50 transition-colors"
+                    className="flex items-center gap-1.5 rounded-lg border border-neutral-200/50 bg-white/50 px-2 py-1 transition-colors dark:border-zinc-700/50 dark:bg-zinc-800/50"
                   >
                     {tech.icon}
                     <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400">
