@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Container } from "../container"
 
 import { motion, useMotionValueEvent, useScroll } from "motion/react"
@@ -22,9 +22,13 @@ function Navbar() {
     }
   })
 
-  let isDark = false
-
   const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true)
+  }, [])
 
   const navItems = [
     {
@@ -60,28 +64,52 @@ function Navbar() {
         className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-2xl items-center justify-between rounded-full bg-neutral-100/80 px-4 py-2 backdrop-blur-md dark:bg-neutral-900/80"
       >
         <ul className="flex items-center space-x-2">
-          {navItems.map((item, idx) => (
-            <Link
-              key={item.title}
-              href={item.href}
-              target={item.title === "Resume" ? "_blank" : undefined}
-              rel={item.title === "Resume" ? "noopener noreferrer" : undefined}
-              onMouseEnter={() => setHoveredItem(idx)}
-              onMouseLeave={() => setHoveredItem(null)}
-              className="relative rounded-md px-3 py-1.5 text-sm font-medium text-primary transition-colors"
-            >
-              {hoveredItem === idx && (
-                <motion.span
-                  layoutId="hovered-span"
-                  className="absolute inset-0 z-0 rounded-md bg-neutral-200 dark:bg-neutral-800"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                />
-              )}
-              <span className="relative z-10">{item.title}</span>
-            </Link>
-          ))}
+          {navItems.map((item, idx) => {
+            if (item.title === "Resume") {
+              return (
+                <a
+                  key={item.title}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => setHoveredItem(idx)}
+                  onMouseLeave={() => setHoveredItem(null)}
+                  className="relative rounded-md px-3 py-1.5 text-sm font-medium text-primary transition-colors"
+                >
+                  {hoveredItem === idx && (
+                    <motion.span
+                      layoutId="hovered-span"
+                      className="absolute inset-0 z-0 rounded-md bg-neutral-200 dark:bg-neutral-800"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                    />
+                  )}
+                  <span className="relative z-10">{item.title}</span>
+                </a>
+              )
+            }
+            return (
+              <Link
+                key={item.title}
+                href={item.href}
+                onMouseEnter={() => setHoveredItem(idx)}
+                onMouseLeave={() => setHoveredItem(null)}
+                className="relative rounded-md px-3 py-1.5 text-sm font-medium text-primary transition-colors"
+              >
+                {hoveredItem === idx && (
+                  <motion.span
+                    layoutId="hovered-span"
+                    className="absolute inset-0 z-0 rounded-md bg-neutral-200 dark:bg-neutral-800"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  />
+                )}
+                <span className="relative z-10">{item.title}</span>
+              </Link>
+            )
+          })}
         </ul>
 
         <button
@@ -89,7 +117,11 @@ function Navbar() {
           className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-100 transition-all duration-200 hover:scale-105 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700"
           aria-label="Toggle Theme"
         >
-          {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          {mounted && resolvedTheme === "dark" ? (
+            <Sun size={18} />
+          ) : (
+            <Moon size={18} />
+          )}
         </button>
       </motion.div>
     </Container>
