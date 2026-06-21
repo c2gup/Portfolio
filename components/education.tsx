@@ -34,7 +34,7 @@ export default function Education() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: index * 0.1 }}
-            className="group rounded-lg border border-gray-200 p-4 transition-all hover:bg-neutral-200 dark:hover:bg-neutral-800 hover:shadow-md dark:border-zinc-800"
+            className="group rounded-lg border border-gray-200 p-4 transition-all hover:bg-neutral-200 dark:hover:bg-neutral-800 hover:shadow-md dark:border-zinc-800 cursor-pointer"
           >
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <div>
