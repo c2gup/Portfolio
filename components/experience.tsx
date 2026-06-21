@@ -83,7 +83,7 @@ function Experience() {
             >
               <button
                 onClick={() => setExpandedIndex(isExpanded ? null : index)}
-                className="flex w-full items-start justify-between p-4 text-left"
+                className="flex w-full cursor-pointer items-start justify-between p-4 text-left"
               >
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">

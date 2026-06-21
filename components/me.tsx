@@ -93,7 +93,7 @@ function Me() {
             <button
               onClick={playNamePronunciation}
               aria-label="Play name pronunciation"
-              className="group relative flex items-center justify-center rounded p-1 hover:bg-accent/10"
+              className="group relative flex cursor-pointer items-center justify-center rounded p-1 hover:bg-accent/10"
             >
               <RiVolumeUpFill className="h-5 w-5 text-secondary transition-colors group-hover:text-primary" />
               <span className="pointer-events-none absolute -top-7 scale-0 rounded bg-gray-900 px-2 py-1 text-xs text-white transition-all group-hover:scale-100 dark:bg-gray-200 dark:text-gray-900">
