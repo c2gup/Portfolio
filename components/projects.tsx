@@ -3,11 +3,45 @@
 import Image from "next/image"
 import { motion } from "motion/react"
 import { FaReact, FaNodeJs, FaExternalLinkAlt, FaGithub } from "react-icons/fa"
-import { SiMongodb, SiNextdotjs, SiExpress, SiPostgresql } from "react-icons/si"
+import {
+  SiMongodb,
+  SiNextdotjs,
+  SiExpress,
+  SiPostgresql,
+  SiMoodle,
+  SiTailwindcss,
+  SiPhp,
+  SiJavascript,
+} from "react-icons/si"
 import { TbTerminal2 } from "react-icons/tb"
 
 function Projects() {
   const ProjectItem = [
+    {
+      title: "Astraea LMS",
+      description:
+        "A custom, enterprise-grade Learning Management System designed and developed for Astra University, featuring an intuitive modern user interface, responsive layout, and custom landing pages.",
+      technologies: [
+        {
+          name: "Moodle",
+          icon: <SiMoodle size={12} className="text-[#F7931E]" />,
+        },
+        {
+          name: "Tailwind CSS",
+          icon: <SiTailwindcss size={12} className="text-[#06B6D4]" />,
+        },
+        {
+          name: "PHP",
+          icon: <SiPhp size={12} className="text-[#777BB4]" />,
+        },
+        {
+          name: "JavaScript",
+          icon: <SiJavascript size={12} className="text-[#F7DF1E]" />,
+        },
+      ],
+      liveLink: "https://astralms.astrauniv.com/",
+      PicUrl: "/astraLms.png",
+    },
     {
       title: "study",
       description:
@@ -125,15 +159,17 @@ function Projects() {
                   {project.title}
                 </h3>
                 <div className="flex items-center gap-3">
-                  <a
-                    href={project.gitLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-pointer text-zinc-500 transition-colors hover:text-primary"
-                    aria-label="GitHub"
-                  >
-                    <FaGithub size={18} />
-                  </a>
+                  {project.gitLink && (
+                    <a
+                      href={project.gitLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cursor-pointer text-zinc-500 transition-colors hover:text-primary"
+                      aria-label="GitHub"
+                    >
+                      <FaGithub size={18} />
+                    </a>
+                  )}
                   <a
                     href={project.liveLink}
                     target="_blank"
