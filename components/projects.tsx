@@ -18,7 +18,7 @@ import { TbTerminal2 } from "react-icons/tb"
 function Projects() {
   const ProjectItem = [
     {
-      title: "Astraea LMS",
+      title: "Astra LMS",
       description:
         "A custom, enterprise-grade Learning Management System designed and developed for Astra University, featuring an intuitive modern user interface, responsive layout, and custom landing pages.",
       technologies: [
