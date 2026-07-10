@@ -42,32 +42,7 @@ function Projects() {
       liveLink: "https://astralms.astrauniv.com/",
       PicUrl: "/astraLms.png",
     },
-    {
-      title: "study",
-      description:
-        "Study-Point is a full-stack EdTech platform where instructors can create and sell courses, and students can enroll, learn, and track their course progress seamlessly",
-      technologies: [
-        {
-          name: "React",
-          icon: <FaReact size={12} className="text-[#61DAFB]" />,
-        },
-        {
-          name: "Node.js",
-          icon: <FaNodeJs size={12} className="text-[#339933]" />,
-        },
-        {
-          name: "Express",
-          icon: <SiExpress size={12} className="dark:text-white" />,
-        },
-        {
-          name: "MongoDB",
-          icon: <SiMongodb size={12} className="text-[#47A248]" />,
-        },
-      ],
-      liveLink: "https://study-front-eta.vercel.app/",
-      gitLink: "https://github.com/c2gup/Studay-Point",
-      PicUrl: "/study.png",
-    },
+
     {
       title: "Coder",
       description:
@@ -119,6 +94,32 @@ function Projects() {
       liveLink: "https://pic-prism-my.vercel.app/",
       gitLink: "https://github.com/c2gup/PicStore",
       PicUrl: "/pic.png",
+    },
+    {
+      title: "study",
+      description:
+        "Study-Point is a full-stack EdTech platform where instructors can create and sell courses, and students can enroll, learn, and track their course progress seamlessly",
+      technologies: [
+        {
+          name: "React",
+          icon: <FaReact size={12} className="text-[#61DAFB]" />,
+        },
+        {
+          name: "Node.js",
+          icon: <FaNodeJs size={12} className="text-[#339933]" />,
+        },
+        {
+          name: "Express",
+          icon: <SiExpress size={12} className="dark:text-white" />,
+        },
+        {
+          name: "MongoDB",
+          icon: <SiMongodb size={12} className="text-[#47A248]" />,
+        },
+      ],
+      liveLink: "https://study-front-eta.vercel.app/",
+      gitLink: "https://github.com/c2gup/Studay-Point",
+      PicUrl: "/study.png",
     },
   ]
 
