@@ -5,6 +5,8 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import Navbar from "@/components/navbar/navbar"
+import Footer from "@/components/footer"
+import { Container } from "@/components/container"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -91,7 +93,11 @@ export default function RootLayout({
       <body className="bg-neutral-100 font-sans antialiased dark:bg-neutral-900">
         <ThemeProvider>
           <Navbar />
+
           {children}
+          <Container className="p-4">
+            <Footer />
+          </Container>
         </ThemeProvider>
       </body>
       <GoogleAnalytics gaId="G-Y2NBZPFSP2" />

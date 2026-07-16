@@ -3,7 +3,12 @@
 import { useState, useEffect, useRef } from "react"
 import { Container } from "../container"
 
-import { motion, useMotionValueEvent, useScroll, AnimatePresence } from "motion/react"
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  AnimatePresence,
+} from "motion/react"
 import Link from "next/link"
 import { Sun, Moon } from "lucide-react"
 import { useTheme } from "next-themes"
@@ -31,7 +36,8 @@ function Navbar() {
 
   const navItems = [
     { title: "Home", href: "/" },
-    { title: "Projects", href: "#projects" },
+    { title: "Projects", href: "/#projects" },
+    { title: "Setup", href: "/setup" },
     { title: "Resume", href: "/Anupam_Gupta.pdf" },
   ]
 
@@ -94,7 +100,7 @@ function Navbar() {
           z-index: 9999;
         }
       `}</style>
-      
+
       <Container>
         <motion.div
           animate={{
@@ -106,7 +112,7 @@ function Navbar() {
             duration: 0.4,
             ease: [0.23, 1, 0.32, 1],
           }}
-          className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-2xl items-center justify-between rounded-full bg-neutral-100/70 px-4 py-2 backdrop-blur-xl dark:bg-neutral-900/70 border border-neutral-200/50 dark:border-neutral-800/50"
+          className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-2xl items-center justify-between rounded-full border border-neutral-200/50 bg-neutral-100/70 px-4 py-2 backdrop-blur-xl dark:border-neutral-800/50 dark:bg-neutral-900/70"
         >
           <ul className="flex items-center space-x-1">
             {navItems.map((item, idx) => (
@@ -118,7 +124,7 @@ function Navbar() {
                     rel="noopener noreferrer"
                     onMouseEnter={() => setHoveredItem(idx)}
                     onMouseLeave={() => setHoveredItem(null)}
-                    className="relative block rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors cursor-pointer"
+                    className="relative block cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors"
                   >
                     {hoveredItem === idx && (
                       <motion.span
@@ -136,7 +142,7 @@ function Navbar() {
                     href={item.href}
                     onMouseEnter={() => setHoveredItem(idx)}
                     onMouseLeave={() => setHoveredItem(null)}
-                    className="relative block rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors cursor-pointer"
+                    className="relative block cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-primary transition-colors"
                   >
                     {hoveredItem === idx && (
                       <motion.span
@@ -157,7 +163,7 @@ function Navbar() {
           <button
             ref={buttonRef}
             onClick={handleThemeToggle}
-            className="group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-neutral-200/50 transition-all hover:bg-neutral-300/50 dark:bg-neutral-800/50 dark:hover:bg-neutral-700/50 cursor-pointer"
+            className="group relative flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-neutral-200/50 transition-all hover:bg-neutral-300/50 dark:bg-neutral-800/50 dark:hover:bg-neutral-700/50"
             aria-label="Toggle Theme"
           >
             <AnimatePresence mode="wait" initial={false}>

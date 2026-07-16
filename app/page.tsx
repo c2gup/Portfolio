@@ -1,9 +1,10 @@
 import { Metadata } from "next"
 import { Container } from "@/components/container"
 import Experience from "@/components/experience"
-import Footer from "@/components/footer"
+
 import Me from "@/components/me"
 import Projects from "@/components/projects"
+import SetupSection from "@/components/setup-section"
 import TechStack from "@/components/tech-stack"
 import Education from "@/components/education"
 import GithubActivity from "@/components/github-activity"
@@ -45,7 +46,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Container className="min-h-screen p-4 md:pb-10 md:pt-20">
+      <Container className="min-h-screen p-4 md:pt-20 md:pb-10">
         {/* <h1 className="text-2xl font-bold tracking-tight text-primary md:text-4xl">
           Hello there!
         </h1>
@@ -66,13 +67,15 @@ export default function Page() {
         <section id="projects" className="scroll-mt-20">
           <Projects />
         </section>
+        <section id="setup" className="scroll-mt-20">
+          <SetupSection />
+        </section>
         <section id="education" className="scroll-mt-20">
           <Education />
         </section>
         <section id="github" className="scroll-mt-20">
           <GithubActivity />
         </section>
-        <Footer />
       </Container>
     </div>
   )

@@ -16,10 +16,10 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, x: -10 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     x: 0,
-    transition: { duration: 0.3 }
+    transition: { duration: 0.3 },
   },
 }
 
@@ -121,25 +121,27 @@ function Experience() {
                       <p className="mb-4 text-sm leading-relaxed text-secondary italic">
                         {exp.description}
                       </p>
-                      <motion.ul 
-                        className="group/list space-y-2 rounded-xl p-3 transition-all hover:bg-neutral-100/40 hover:shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] dark:hover:bg-zinc-800/20 dark:hover:shadow-none cursor-pointer border border-transparent hover:border-neutral-200/50 dark:hover:border-zinc-700/30"
+                      <motion.ul
+                        className="group/list cursor-pointer space-y-2 rounded-xl border border-transparent p-3 transition-all hover:border-neutral-200/50 hover:bg-neutral-100/40 hover:shadow-[0_2px_10px_-3px_rgba(0,0,0,0.05)] dark:hover:border-zinc-700/30 dark:hover:bg-zinc-800/20 dark:hover:shadow-none"
                         variants={containerVariants}
                         initial="hidden"
                         animate="visible"
                       >
-                        {exp.workContribution.keyFeatures.map((feature, idx) => (
-                          <motion.li 
-                            key={idx} 
-                            variants={itemVariants}
-                            whileHover={{ x: 2 }}
-                            className="flex items-start gap-3 transition-colors group-hover/list:text-primary"
-                          >
-                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary/60 transition-transform group-hover/list:scale-125" />
-                            <span className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                              {feature}
-                            </span>
-                          </motion.li>
-                        ))}
+                        {exp.workContribution.keyFeatures.map(
+                          (feature, idx) => (
+                            <motion.li
+                              key={idx}
+                              variants={itemVariants}
+                              whileHover={{ x: 2 }}
+                              className="flex items-start gap-3 transition-colors group-hover/list:text-primary"
+                            >
+                              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary/60 transition-transform group-hover/list:scale-125" />
+                              <span className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                                {feature}
+                              </span>
+                            </motion.li>
+                          )
+                        )}
                       </motion.ul>
                     </div>
                   </motion.div>

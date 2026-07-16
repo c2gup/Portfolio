@@ -1,17 +1,17 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { 
-  SiNextdotjs, 
-  SiExpress, 
-  SiMongodb, 
-  SiPostgresql, 
-  SiTailwindcss, 
-  SiTypescript, 
-  SiJavascript, 
-  SiGit, 
-  SiDocker, 
-  SiPrisma 
+import {
+  SiNextdotjs,
+  SiExpress,
+  SiMongodb,
+  SiPostgresql,
+  SiTailwindcss,
+  SiTypescript,
+  SiJavascript,
+  SiGit,
+  SiDocker,
+  SiPrisma,
 } from "react-icons/si"
 import { FaReact, FaNodeJs } from "react-icons/fa"
 
@@ -53,9 +53,11 @@ export default function TechStack() {
             whileHover={{ scale: 1.02 }}
             viewport={{ once: true }}
             transition={{ duration: 0.2, delay: index * 0.05 }}
-            className="group flex items-center gap-3 rounded-lg border border-gray-100 px-3 py-2 transition-all hover:bg-neutral-200 dark:hover:bg-neutral-800 hover:shadow-sm dark:border-zinc-800"
+            className="group flex items-center gap-3 rounded-lg border border-gray-100 px-3 py-2 transition-all hover:bg-neutral-200 hover:shadow-sm dark:border-zinc-800 dark:hover:bg-neutral-800"
           >
-            <tech.icon className={`h-5 w-5 ${tech.color} transition-transform duration-300`} />
+            <tech.icon
+              className={`h-5 w-5 ${tech.color} transition-transform duration-300`}
+            />
             <span className="text-xs font-medium text-secondary group-hover:text-primary">
               {tech.name}
             </span>
