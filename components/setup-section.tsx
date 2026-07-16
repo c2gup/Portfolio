@@ -6,11 +6,11 @@ import { Laptop, Terminal, ChevronRight, Sliders } from "lucide-react"
 
 export default function SetupSection() {
   const gearTags = [
-    { label: "MacBook Pro M3 Max", type: "hardware" },
-    { label: 'Dell 27" 4K', type: "hardware" },
-    { label: "Keychron K2 Keyboard", type: "hardware" },
-    { label: "Logitech MX Master 3S", type: "hardware" },
-    { label: "Sony WH-1000XM5", type: "hardware" },
+    { label: "MacBook  M4", type: "hardware" },
+
+    { label: "logi  Pebble keys 2 K380s", type: "hardware" },
+    { label: " logi  Pebble Mouse 2 M350s", type: "hardware" },
+
     { label: "Twelve South Curve", type: "hardware" },
     { label: "VS Code (Tokyo Night)", type: "software" },
     { label: "Gemini CLI / Copilot", type: "ai" },
@@ -39,9 +39,8 @@ export default function SetupSection() {
               </h3>
 
               <p className="text-sm leading-relaxed text-secondary">
-                An interactive index of my hardware gadgets (MacBook, Monitor,
-                Mechanical keyboard, MX mouse, Stand, Headphones), customized VS
-                Code configuration, and local terminal AI prompting workflow.
+                The tools, workspace, and configurations I use to build modern
+                web applications efficiently.
               </p>
 
               {/* Minimalist Grid of Tags matching projects styling */}
