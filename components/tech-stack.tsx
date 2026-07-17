@@ -24,14 +24,15 @@ const techStack = [
   { name: "JavaScript", icon: SiJavascript, color: "text-[#F7DF1E]" },
   { name: "Node.js", icon: FaNodeJs, color: "text-[#339933]" },
   { name: "Express", icon: SiExpress, color: "text-primary" },
-  { name: "TanStack Query", icon: SiReactquery, color: "text-[#FF4154]" },
   { name: "MongoDB", icon: SiMongodb, color: "text-[#47A248]" },
   { name: "PostgreSQL", icon: SiPostgresql, color: "text-[#4169E1]" },
   { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-[#06B6D4]" },
   { name: "Prisma", icon: SiPrisma, color: "text-[#2D3748]" },
-  { name: "Turborepo", icon: SiTurborepo, color: "text-[#EF4444]" },
+
   { name: "Git", icon: SiGit, color: "text-[#F05032]" },
   { name: "Docker", icon: SiDocker, color: "text-[#2496ED]" },
+  { name: "Turborepo", icon: SiTurborepo, color: "text-[#EF4444]" },
+  { name: "TanStack Query", icon: SiReactquery, color: "text-[#FF4154]" },
 ]
 
 export default function TechStack() {

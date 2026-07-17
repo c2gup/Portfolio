@@ -17,7 +17,6 @@ import {
   Terminal,
   Sparkles,
   Code,
-  LayoutGrid,
 } from "lucide-react"
 
 // Simple SVG Icons for Tech Brands & Tools
@@ -70,45 +69,38 @@ export default function SetupClient() {
 
   const gearItems: GearItem[] = [
     {
-      name: 'MacBook Pro 16"',
-      spec: "M3 Max, 36GB RAM, 1TB SSD",
+      name: 'MacBook m4"',
+      spec: "Apple M4, 16GB RAM, 256GB SSD",
       desc: "My main powerhouse for compiling Next.js apps, Docker tasks, and running local developer tools smoothly.",
-      link: "https://www.apple.com/macbook-pro/",
+      link: "https://support.apple.com/en-in/122209",
       icon: Laptop,
       iconColor: "text-blue-500 dark:text-blue-400",
     },
     {
-      name: 'Dell UltraSharp 27" 4K',
-      spec: "IPS Black Panel, KVM Switch, USB-C Hub",
-      desc: "Stunning 4K screen. Built-in USB-C hub charges my laptop and switches mouse/keyboard with one cable.",
-      link: "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdtd/monitors-monitor-accessories",
+      name: 'BenQ GW2790Q 27" 2K',
+      spec: "27-inch QHD (2K), IPS Panel, 100Hz Refresh Rate",
+      desc: "A crisp 27-inch QHD display that gives me plenty of screen space for coding, debugging, documentation, and multitasking during long development sessions.",
+      link: "https://www.benq.com/en-in/monitor/home/gw2790q.html",
       icon: Monitor,
       iconColor: "text-emerald-500 dark:text-emerald-400",
     },
     {
-      name: "Logitech MX Master 3S",
-      spec: "Ergonomic, MagSpeed scroll wheel, Quiet click",
-      desc: "Ergonomic, hyper-productive mouse. Custom gesture mappings let me jump virtual desktops smoothly.",
-      link: "https://www.logitech.com/en-us/products/mice/mx-master-3s-mac-wireless-mouse.910-006561.html",
+      name: "Logitech Pebble 2 M350s",
+      spec: "Wireless Bluetooth, Silent Clicks, Multi-Device",
+      desc: "A compact and lightweight wireless mouse with silent clicks. Perfect for everyday coding, smooth navigation, and switching seamlessly between multiple devices.",
+      link: "https://www.logitech.com/en-in/shop/p/pebble-2-m350s-wireless-mouse.910-006988?sp=5&searchclick=Logitech",
       icon: Mouse,
       iconColor: "text-purple-500 dark:text-purple-400",
     },
     {
-      name: "Keychron K2 Keyboard",
-      spec: "75% Wireless Mechanical, Gateron Brown Switches",
-      desc: "Tactile mechanical keyboard that provides a delightful typing sound and feel without annoying others.",
-      link: "https://www.keychron.com/products/keychron-k2-wireless-mechanical-keyboard",
+      name: "Logitech Pebble Keys 2 K380s",
+      spec: "Wireless Bluetooth, Quiet Typing, Multi-Device",
+      desc: "My go-to keyboard for daily development. Its quiet low-profile keys, compact design, and multi-device connectivity make long coding sessions comfortable and distraction-free.",
+      link: "https://www.logitech.com/en-in/search?q=Pebble+2+Combo+",
       icon: Keyboard,
       iconColor: "text-orange-500 dark:text-orange-400",
     },
-    {
-      name: "Twelve South Curve Stand",
-      spec: "Matte Black Aluminum Curve",
-      desc: "Ergonomically lifts my laptop screen to matching eye-level, enhancing airflow and cooling.",
-      link: "https://www.twelvesouth.com/products/curve-for-macbook",
-      icon: LayoutGrid, // Stand representation
-      iconColor: "text-zinc-500 dark:text-zinc-400",
-    },
+
     {
       name: "Sony WH-1000XM5",
       spec: "Active Noise Cancellation, 30h Battery",
