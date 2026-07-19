@@ -90,7 +90,7 @@ export default function RootLayout({
         inter.className
       )}
     >
-      <body className="bg-neutral-100 font-sans antialiased dark:bg-neutral-900">
+      <body className="antialiased">
         <ThemeProvider>
           <Navbar />
 
