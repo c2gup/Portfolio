@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import { motion } from "motion/react"
+import { Folder } from "lucide-react"
 import { FaReact, FaNodeJs, FaExternalLinkAlt, FaGithub } from "react-icons/fa"
 import {
   SiMongodb,
@@ -12,11 +12,45 @@ import {
   SiTailwindcss,
   SiPhp,
   SiJavascript,
+  SiPrisma,
+  SiTypescript,
+  SiReactquery,
 } from "react-icons/si"
 import { TbTerminal2 } from "react-icons/tb"
 
 function Projects() {
   const ProjectItem = [
+    {
+      title: "LuminaAI",
+      description:
+        "Full-stack AI Conversational Workspace built with Next.js 16, TypeScript, Prisma, PostgreSQL & OpenRouter. Features Guest Chat Mode (20 free trial limit) and automatic GitHub OAuth history migration.",
+      technologies: [
+        {
+          name: "Next.js",
+          icon: <SiNextdotjs size={12} className="dark:text-white" />,
+        },
+        {
+          name: "TypeScript",
+          icon: <SiTypescript size={12} className="text-[#3178C6]" />,
+        },
+        {
+          name: "Prisma",
+          icon: <SiPrisma size={12} className="text-[#2D3748] dark:text-white" />,
+        },
+        {
+          name: "React Query",
+          icon: <SiReactquery size={12} className="text-[#FF4154]" />,
+        },
+        {
+          name: "Tailwind CSS",
+          icon: <SiTailwindcss size={12} className="text-[#06B6D4]" />,
+        },
+      ],
+      liveLink: "https://lumina-ai.anupamgupta.me/",
+      PicUrl: "/astraLms.png",
+      gitLink: "https://github.com/c2gup/LuminaAI",
+    },
+
     {
       title: "Astra LMS",
       description:
@@ -46,7 +80,7 @@ function Projects() {
     {
       title: "Coder",
       description:
-        "Coder is a modern frontend generator built specifically for Next.js applications. ",
+        "Coder is a modern frontend generator built specifically for Next.js applications.",
       technologies: [
         {
           name: "Next.js",
@@ -96,9 +130,9 @@ function Projects() {
       PicUrl: "/pic.png",
     },
     {
-      title: "study",
+      title: "Study Point",
       description:
-        "Study-Point is a full-stack EdTech platform where instructors can create and sell courses, and students can enroll, learn, and track their course progress seamlessly",
+        "Study-Point is a full-stack EdTech platform where instructors can create and sell courses, and students can enroll, learn, and track their course progress seamlessly.",
       technologies: [
         {
           name: "React",
@@ -139,10 +173,10 @@ function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="group relative flex flex-col overflow-hidden rounded-lg border border-neutral-100 bg-neutral-50/50 transition-all duration-300 hover:border-neutral-200 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700"
+            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-lg border border-neutral-100 bg-neutral-50/50 p-6 transition-all duration-300 hover:border-neutral-200 hover:shadow-xl md:p-8 dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700"
           >
-            {/* Image section with no padding */}
-            <div className="relative aspect-video w-full overflow-hidden">
+            {/* Image section commented out */}
+            {/* <div className="relative aspect-video w-full overflow-hidden">
               <Image
                 src={project.PicUrl}
                 alt={project.title}
@@ -151,47 +185,56 @@ function Projects() {
                 height={300}
               />
               <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
-            </div>
+            </div> */}
 
-            {/* Content section */}
-            <div className="flex flex-col p-6">
-              <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-lg font-bold text-primary capitalize">
-                  {project.title}
-                </h3>
-                <div className="flex items-center gap-3">
-                  {project.gitLink && (
+            <div className="flex flex-1 flex-col justify-between">
+              <div>
+                {/* Header row with Folder icon, Title & Action links */}
+                <div className="mb-4 flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <Folder
+                      size={20}
+                      className="text-zinc-500 transition-colors group-hover:text-primary dark:text-zinc-400"
+                    />
+                    <h3 className="text-lg font-bold capitalize text-primary">
+                      {project.title}
+                    </h3>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    {project.gitLink && (
+                      <a
+                        href={project.gitLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cursor-pointer text-zinc-500 transition-colors hover:text-primary"
+                        aria-label="GitHub"
+                      >
+                        <FaGithub size={18} />
+                      </a>
+                    )}
                     <a
-                      href={project.gitLink}
+                      href={project.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="cursor-pointer text-zinc-500 transition-colors hover:text-primary"
-                      aria-label="GitHub"
+                      aria-label="Live Demo"
                     >
-                      <FaGithub size={18} />
+                      <FaExternalLinkAlt size={16} />
                     </a>
-                  )}
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-pointer text-zinc-500 transition-colors hover:text-primary"
-                    aria-label="Live Demo"
-                  >
-                    <FaExternalLinkAlt size={16} />
-                  </a>
+                  </div>
                 </div>
+
+                <p className="mb-6 text-sm leading-relaxed text-secondary">
+                  {project.description}
+                </p>
               </div>
 
-              <p className="mb-6 line-clamp-2 text-sm leading-relaxed text-secondary">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
+              {/* Technologies tags at the bottom */}
+              <div className="mt-auto flex flex-wrap gap-2 pt-2">
                 {project.technologies.map((tech, techIndex) => (
                   <div
                     key={techIndex}
-                    className="flex items-center gap-1.5 rounded-lg border border-neutral-200/50 bg-white/50 px-2 py-1 transition-colors dark:border-zinc-700/50 dark:bg-zinc-800/50"
+                    className="flex items-center gap-1.5 rounded-lg border border-neutral-200/50 bg-white/50 px-2.5 py-1 transition-colors dark:border-zinc-700/50 dark:bg-zinc-800/50"
                   >
                     {tech.icon}
                     <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400">
