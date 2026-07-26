@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils"
 import Navbar from "@/components/navbar/navbar"
 import Footer from "@/components/footer"
 import { Container } from "@/components/container"
+import { SleekLineCursor } from "@/components/ui/sleek-line-cursor"
+import { GlobalConfettiListener } from "@/components/ui/confetti"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -92,6 +94,8 @@ export default function RootLayout({
     >
       <body className="antialiased">
         <ThemeProvider>
+          <SleekLineCursor />
+          <GlobalConfettiListener />
           <Navbar />
 
           {children}
