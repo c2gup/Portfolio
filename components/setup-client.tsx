@@ -18,6 +18,7 @@ import {
   Sparkles,
   Code,
 } from "lucide-react"
+import { CardSpotlight } from "@/components/ui/card-spotlight"
 
 // Simple SVG Icons for Tech Brands & Tools
 const VSCodeIcon = () => (
@@ -204,40 +205,42 @@ export default function SetupClient() {
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative flex cursor-pointer flex-col justify-between rounded-xl border border-neutral-100 bg-neutral-50/50 p-5 transition-all duration-300 hover:border-neutral-200 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700"
+                    className="block h-full cursor-pointer"
                   >
-                    <div>
-                      <div className="flex items-start justify-between">
-                        <div
-                          className={`rounded-lg bg-neutral-100 p-2 dark:bg-neutral-800 ${item.iconColor}`}
-                        >
-                          <ItemIcon size={20} />
+                    <CardSpotlight className="group relative flex h-full flex-col justify-between p-5 transition-all duration-300 hover:shadow-lg">
+                      <div>
+                        <div className="flex items-start justify-between">
+                          <div
+                            className={`rounded-lg bg-neutral-100 p-2 dark:bg-neutral-800 ${item.iconColor}`}
+                          >
+                            <ItemIcon size={20} />
+                          </div>
+                          <ExternalLink
+                            size={14}
+                            className="text-zinc-400 opacity-0 transition-all duration-300 group-hover:text-primary group-hover:opacity-100"
+                          />
                         </div>
-                        <ExternalLink
-                          size={14}
-                          className="text-zinc-400 opacity-0 transition-all duration-300 group-hover:text-primary group-hover:opacity-100"
-                        />
+
+                        <h3 className="mt-4 text-base font-semibold text-primary transition-colors group-hover:text-cyan-500">
+                          {item.name}
+                        </h3>
+                        <span className="mt-1 inline-block rounded-full bg-neutral-200/50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-neutral-800 dark:text-zinc-400">
+                          {item.spec}
+                        </span>
+                        <p className="mt-3 text-xs leading-relaxed text-secondary">
+                          {item.desc}
+                        </p>
                       </div>
 
-                      <h3 className="mt-4 text-base font-semibold text-primary transition-colors group-hover:text-cyan-500">
-                        {item.name}
-                      </h3>
-                      <span className="mt-1 inline-block rounded-full bg-neutral-200/50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-neutral-800 dark:text-zinc-400">
-                        {item.spec}
-                      </span>
-                      <p className="mt-3 text-xs leading-relaxed text-secondary">
-                        {item.desc}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between border-t border-dashed border-neutral-200 pt-3 dark:border-zinc-800/80">
-                      <span className="text-[11px] font-semibold tracking-wider text-cyan-600 uppercase group-hover:underline dark:text-cyan-400">
-                        Get Item
-                      </span>
-                      <span className="text-xs text-zinc-400">
-                        Official Link
-                      </span>
-                    </div>
+                      <div className="mt-4 flex items-center justify-between border-t border-dashed border-neutral-200 pt-3 dark:border-zinc-800/80">
+                        <span className="text-[11px] font-semibold tracking-wider text-cyan-600 uppercase group-hover:underline dark:text-cyan-400">
+                          Get Item
+                        </span>
+                        <span className="text-xs text-zinc-400">
+                          Official Link
+                        </span>
+                      </div>
+                    </CardSpotlight>
                   </a>
                 )
               })}
@@ -247,7 +250,7 @@ export default function SetupClient() {
           {/* VS CODE TAB */}
           {activeTab === "vscode" && (
             <div className="space-y-6">
-              <div className="rounded-xl border border-neutral-100 bg-neutral-50/50 p-5 dark:border-zinc-800 dark:bg-zinc-900/30">
+              <CardSpotlight className="p-5">
                 <div className="mb-4 flex items-center gap-3">
                   <VSCodeIcon />
                   <h3 className="text-lg font-semibold text-primary">
@@ -292,7 +295,7 @@ export default function SetupClient() {
                     <span>GitLens & Error Lens</span>
                   </li>
                 </ul>
-              </div>
+              </CardSpotlight>
 
               {/* Editor Mockup for Settings */}
               <div>
@@ -335,7 +338,7 @@ export default function SetupClient() {
           {activeTab === "ai" && (
             <div className="space-y-4">
               {/* Gemini CLI */}
-              <div className="rounded-xl border border-neutral-100 bg-neutral-50/50 p-5 transition-all duration-300 hover:border-neutral-200 dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700">
+              <CardSpotlight className="p-5 transition-all duration-300">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <GeminiIcon />
@@ -370,10 +373,10 @@ export default function SetupClient() {
                     gemini-cli sdk
                   </span>
                 </div>
-              </div>
+              </CardSpotlight>
 
               {/* GitHub Copilot */}
-              <div className="rounded-xl border border-neutral-100 bg-neutral-50/50 p-5 transition-all duration-300 hover:border-neutral-200 dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700">
+              <CardSpotlight className="p-5 transition-all duration-300">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <CopilotIcon />
@@ -407,10 +410,10 @@ export default function SetupClient() {
                     VS Code Extension / CLI
                   </span>
                 </div>
-              </div>
+              </CardSpotlight>
 
               {/* Shell Setup */}
-              <div className="rounded-xl border border-neutral-100 bg-neutral-50/50 p-5 dark:border-zinc-800 dark:bg-zinc-900/30">
+              <CardSpotlight className="p-5">
                 <div className="mb-3 flex items-center gap-3">
                   <Terminal size={18} className="text-primary" />
                   <h3 className="text-base font-semibold text-primary">
@@ -433,7 +436,7 @@ export default function SetupClient() {
                     Plugins: syntax-highlighting, autosuggestions
                   </div>
                 </div>
-              </div>
+              </CardSpotlight>
             </div>
           )}
         </motion.div>

@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import { ChevronRight } from "lucide-react"
+import { CardSpotlight } from "@/components/ui/card-spotlight"
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -77,9 +78,9 @@ function Experience() {
         {experiences.map((exp, index) => {
           const isExpanded = expandedIndex === index
           return (
-            <div
+            <CardSpotlight
               key={index}
-              className="group rounded-xl border border-gray-100 bg-neutral-50/50 transition-all duration-300 hover:border-neutral-200 dark:border-zinc-800 dark:bg-zinc-900/30 dark:hover:border-zinc-700"
+              className="group transition-all duration-300"
             >
               <button
                 onClick={() => setExpandedIndex(isExpanded ? null : index)}
@@ -147,7 +148,7 @@ function Experience() {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </CardSpotlight>
           )
         })}
       </div>
